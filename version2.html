@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIGHTCLUBPUNE.ONLINE | Predict & Win</title>
+    <style>
+        /* --- RESET & BASE STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', Courier, monospace; /* Monospace for that raw data feel */
+        }
+
+        :root {
+            --bg-color: #0a0a0a;
+            --text-color: #e0e0e0;
+            --accent-red: #ff003c;
+            --accent-purple: #b000ff;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --noise-url: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIj48ZmlsdGVyIGlkPSJnoiPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjY1IiBudW1PY3RhdmVzPSIzIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsdGVyPSJ1cmwoI2cpIiBvcGFjaXR5PSIwLjA1Ii8+PC9zdmc+');
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            background-image: var(--noise-url);
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* --- GLITCH EFFECT TEXT --- */
+        .glitch {
+            position: relative;
+            color: white;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+        .glitch::before, .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-color);
+        }
+        .glitch::before {
+            left: 2px;
+            text-shadow: -1px 0 red;
+            clip: rect(24px, 550px, 90px, 0);
+            animation: glitch-anim-2 3s infinite linear alternate-reverse;
+        }
+        .glitch::after {
+            left: -2px;
+            text-shadow: -1px 0 blue;
+            clip: rect(85px, 550px, 140px, 0);
+            animation: glitch-anim 2.5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(11px, 9999px, 89px, 0); }
+            20% { clip: rect(86px, 9999px, 2px, 0); }
+            40% { clip: rect(28px, 9999px, 94px, 0); }
+            60% { clip: rect(6px, 9999px, 23px, 0); }
+            80% { clip: rect(69px, 9999px, 64px, 0); }
+            100% { clip: rect(2px, 9999px, 18px, 0); }
+        }
+        @keyframes glitch-anim-2 {
+            0% { clip: rect(65px, 9999px, 94px, 0); }
+            20% { clip: rect(8px, 9999px, 56px, 0); }
+            40% { clip: rect(59px, 9999px, 3px, 0); }
+            60% { clip: rect(84px, 9999px, 2px, 0); }
+            80% { clip: rect(32px, 9999px, 95px, 0); }
+            100% { clip: rect(13px, 9999px, 54px, 0); }
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 5%;
+            position: absolute;
+            width: 100%;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            border: 2px solid var(--text-color);
+            padding: 5px 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+        }
+        
+        .nav-links a {
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .nav-links a:hover { color: var(--accent-red); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            position: relative;
+        }
+
+        .hero-content {
+            width: 50%;
+            z-index: 2;
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            color: var(--accent-red);
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: 5rem;
+            line-height: 0.9;
+            margin-bottom: 1.5rem;
+            font-family: 'Impact', sans-serif; /* Bold industrial font */
+        }
+        
+        .hero-desc {
+            max-width: 400px;
+            color: #888;
+            margin-bottom: 3rem;
+            line-height: 1.6;
+            font-size: 0.9rem;
+        }
+
+        /* The Red Circle Graphic */
+        .graphic-container {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50%;
+            height: 80%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+        }
+
+        .red-circle {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--accent-red) 0%, transparent 70%);
+            border-radius: 50%;
+            position: absolute;
+            opacity: 0.6;
+            filter: blur(40px);
+        }
+
+        /* Placeholder for Tyler Durden / Statue Image */
+        .hero-image {
+            width: auto;
+            height: 110%; /* Makes him slightly larger than container */
+            object-fit: contain;
+            filter: grayscale(100%) contrast(1.2) brightness(0.9);
+            mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
+            position: relative;
+            z-index: 2;
+            /* Removed mix-blend-mode to keep the cutout clean */
+        }
+        
+        /* Strips over image (The pink tape effect) */
+        .tape-strip {
+            position: absolute;
+            background: var(--accent-purple);
+            opacity: 0.8;
+            mix-blend-mode: exclusion;
+            z-index: 3; /* Ensure tape sits ON TOP of image */
+        }
+        .tape-1 { top: 40%; right: 10%; width: 300px; height: 40px; transform: rotate(-5deg); }
+        .tape-2 { top: 45%; right: 15%; width: 200px; height: 10px; transform: rotate(-5deg); }
+
+        /* --- CTA BUTTON --- */
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            group;
+        }
+
+        .circle-arrow {
+            width: 50px;
+            height: 50px;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+
+        .cta-btn:hover .circle-arrow {
+            border-color: var(--accent-red);
+            background: var(--accent-red);
+            color: black;
+        }
+
+        /* --- PROGRESS BAR --- */
+        .progress-container {
+            position: absolute;
+            bottom: 50px;
+            left: 5%;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .progress-bar {
+            width: 200px;
+            height: 2px;
+            background: #333;
+            position: relative;
+        }
+        
+        .progress-fill {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 30%;
+            background: var(--accent-red);
+        }
+
+        /* --- GAMES GRID SECTION --- */
+        .games-section {
+            padding: 5rem 5%;
+            background: #0f0f0f;
+        }
+        
+        .section-header {
+            margin-bottom: 3rem;
+            border-left: 4px solid var(--accent-red);
+            padding-left: 20px;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .game-card {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            padding: 2rem;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-card:hover {
+            border-color: var(--accent-red);
+            transform: translateY(-5px);
+        }
+
+        .game-status {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            background: var(--accent-red);
+            color: black;
+            font-weight: bold;
+        }
+
+        .game-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-family: 'Impact', sans-serif;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 3rem 5%;
+            border-top: 1px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            .hero { flex-direction: column; justify-content: center; padding-top: 100px; }
+            .hero-content { width: 100%; margin-bottom: 2rem; }
+            .graphic-container { position: relative; width: 100%; height: 300px; transform: none; top: 0; }
+            .nav-links { display: none; } /* Add toggle menu for mobile if needed */
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">FP.ONLINE</div>
+        <div class="nav-links">
+            <a href="#">Games</a>
+            <a href="#">Rules</a>
+            <a href="#">Leaderboard</a>
+            <a href="#">Login</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p class="subtitle">College Fun Fest</p>
+            <h1 class="glitch" data-text="PREDICT & WIN">PREDICT &<br>WIN BIG</h1>
+            <p class="hero-desc">
+                Welcome to <strong>FightClubPune.online</strong>. The first rule is: you definitely talk about this. Simple prediction games. High stakes. Zero fluff.
+            </p>
+            
+            <div class="cta-btn">
+                <div class="circle-arrow">→</div>
+                <span>ENTER THE ARENA</span>
+            </div>
+        </div>
+
+        <div class="graphic-container">
+            <div class="red-circle"></div>
+            <img src="tyler.png" alt="Tyler Durden" class="hero-image">
+            <div class="tape-strip tape-1"></div>
+            <div class="tape-strip tape-2"></div>
+        </div>
+
+        <div class="progress-container">
+            <span>01</span>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+            <span>03</span>
+        </div>
+    </section>
+
+    <section class="games-section">
+        <div class="section-header">
+            <h2>LIVE PREDICTIONS</h2>
+        </div>
+        <div class="games-grid">
+            <div class="game-card">
+                <span class="game-status">LIVE</span>
+                <h3 class="game-title">CRICKET MATCH</h3>
+                <p>Predict the winner of the Inter-College Final.</p>
+                <br>
+                <a href="#" style="text-decoration: underline; color: var(--accent-red);">Place Bet ></a>
+            </div>
+            <div class="game-card">
+                <span class="game-status">CLOSING SOON</span>
+                <h3 class="game-title">CS:GO TOURNEY</h3>
+                <p>Who takes the trophy? Predict the frag leader.</p>
+                <br>
+                <a href="#" style="text-decoration: underline; color: var(--accent-red);">Place Bet ></a>
+            </div>
+            <div class="game-card">
+                <span class="game-status">UPCOMING</span>
+                <h3 class="game-title">MYSTERY BOX</h3>
+                <p>Guess the contents. Winner takes all.</p>
+                <br>
+                <a href="#" style="text-decoration: underline; color: var(--accent-red);">Notify Me ></a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div>
+            <p>&copy; 2024 FIGHTCLUBPUNE.ONLINE</p>
+            <p>DESIGNED FOR CHAOS.</p>
+        </div>
+        <div>
+            <p>CONTACT US</p>
+            <p>ADMIN@FIGHTCLUBPUNE.ONLINE</p>
+        </div>
+    </footer>
+
+</body>
+</html>
